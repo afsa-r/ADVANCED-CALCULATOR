@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator - Expression Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 Advanced Calculator</h1>
+            <p class="subtitle">Expression Conversion & Evaluation</p>
+        </header>
+
+        <div class="calculator-card">
+            <div class="input-section">
+                <label for="expression-input">Enter Expression (Infix Notation):</label>
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="expression-input" 
+                        placeholder="e.g., 3 + 4 * (2 - 5)^2 / 3.5"
+                        autocomplete="off"
+                    >
+                    <button id="calculate-btn" class="btn-primary">Calculate</button>
+                </div>
+                <div class="quick-buttons">
+                    <button class="btn-quick" data-char="(">(</button>
+                    <button class="btn-quick" data-char=")">)</button>
+                    <button class="btn-quick" data-char="^">^</button>
+                    <button class="btn-quick" data-char="/">/</button>
+                    <button class="btn-quick" data-char="*">×</button>
+                    <button class="btn-quick" data-char="-">-</button>
+                    <button class="btn-quick" data-char="+">+</button>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+
+            <div id="results-section" class="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-label">Result:</div>
+                    <div class="result-value" id="result-value"></div>
+                </div>
+
+                <div class="conversion-cards">
+                    <div class="conversion-card">
+                        <div class="conversion-label">Infix Expression:</div>
+                        <div class="conversion-value" id="infix-value"></div>
+                    </div>
+                    <div class="conversion-card">
+                        <div class="conversion-label">Postfix (RPN):</div>
+                        <div class="conversion-value" id="postfix-value"></div>
+                    </div>
+                    <div class="conversion-card">
+                        <div class="conversion-label">Prefix (Polish):</div>
+                        <div class="conversion-value" id="prefix-value"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Supported Operations</h3>
+                <ul>
+                    <li><strong>Operators:</strong> + (addition), - (subtraction), * (multiplication), / (division), ^ (exponentiation)</li>
+                    <li><strong>Parentheses:</strong> Use ( and ) to control order of operations</li>
+                    <li><strong>Unary Minus:</strong> Supports negative numbers (e.g., -3 + 4)</li>
+                    <li><strong>Precedence:</strong> ^ > *, / > +, - (with proper associativity)</li>
+                </ul>
+                <h3>Example Expressions</h3>
+                <div class="examples">
+                    <button class="example-btn" data-expr="3 + 4 * 2">3 + 4 * 2</button>
+                    <button class="example-btn" data-expr="(3 + 4) * 2">(3 + 4) * 2</button>
+                    <button class="example-btn" data-expr="2 ^ 3 ^ 2">2 ^ 3 ^ 2</button>
+                    <button class="example-btn" data-expr="-3 + 4 * (2 - 5)^2 / 3.5">-3 + 4 * (2 - 5)^2 / 3.5</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
